@@ -20,13 +20,11 @@ function TodoItem({ task, onToggle, onElimina, onModifica }) {
     <li className={task.completed ? 'fatto' : ''}>
       {inModifica ? (
         <input
-          className="edit-input"
           value={bozza}
           onChange={(e) => setBozza(e.target.value)}
           onBlur={salva}
           onKeyDown={(e) => {
             if (e.key === 'Enter') salva()
-            if (e.key === 'Escape') setInModifica(false)
           }}
           autoFocus
         />
@@ -35,22 +33,8 @@ function TodoItem({ task, onToggle, onElimina, onModifica }) {
           {task.title}
         </span>
       )}
-      <button
-        type="button"
-        className="elimina"
-        title="Rinomina task"
-        onClick={apri}
-      >
-        ✎
-      </button>
-      <button
-        type="button"
-        className="elimina"
-        title="Elimina task"
-        onClick={() => onElimina(task.id)}
-      >
-        ×
-      </button>
+      <button className="elimina" onClick={apri}>✎</button>
+      <button className="elimina" onClick={() => onElimina(task.id)}>×</button>
     </li>
   )
 }

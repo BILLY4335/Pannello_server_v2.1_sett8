@@ -7,12 +7,7 @@ const CHIAVE = 'todo-tasks'
 function caricaStato() {
   const testo = localStorage.getItem(CHIAVE)
   if (testo === null) return []
-  try {
-    const parsed = JSON.parse(testo)
-    return Array.isArray(parsed) ? parsed : []
-  } catch {
-    return []
-  }
+  return JSON.parse(testo)
 }
 
 function salvaStato(tasks) {
@@ -28,7 +23,7 @@ function TodoApp() {
   }
 
   function aggiungiTask(title) {
-    aggiorna([...tasks, { id: Date.now(), title, completed: false }])
+    aggiorna([...tasks, { id: Date.now(), title: title, completed: false }])
   }
 
   function toggleTask(id) {
@@ -54,8 +49,8 @@ function TodoApp() {
   const completati = tasks.filter((t) => t.completed).length
 
   return (
-    <section className="card">
-      <h2>Lab 10.1 · I miei task</h2>
+    <main>
+      <h1>I miei task</h1>
       <TodoInput onAggiungi={aggiungiTask} />
       <TodoList
         tasks={tasks}
@@ -63,10 +58,10 @@ function TodoApp() {
         onElimina={eliminaTask}
         onModifica={modificaTask}
       />
-      <p id="info" className="info-bar">
+      <p id="info">
         Totali: {tasks.length} · Completati: {completati}
       </p>
-    </section>
+    </main>
   )
 }
 

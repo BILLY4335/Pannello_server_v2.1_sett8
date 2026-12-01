@@ -18,15 +18,14 @@ function Contatore() {
   }
 
   return (
-    <section className="card">
-      <h2>Es 1 · Contatore</h2>
-      <p className="counter-value">Conteggio: <strong>{conteggio}</strong></p>
-      <div className="btn-group">
-        <button type="button" onClick={aumenta}>+1</button>
-        <button type="button" onClick={diminuisci} disabled={conteggio === 0}>-1</button>
-        <button type="button" onClick={azzera}>Azzera</button>
-      </div>
-    </section>
+    <div>
+      <h1 style={{ color: conteggio === 0 ? 'gray' : 'darkblue' }}>
+        Conteggio: {conteggio}
+      </h1>
+      <button onClick={aumenta}>+1</button>
+      <button onClick={diminuisci}>-1</button>
+      <button onClick={azzera}>Azzera</button>
+    </div>
   )
 }
 

@@ -13,36 +13,24 @@ function ListaMaterie() {
   }
 
   function aggiungi() {
-    const nuova = { id: Date.now(), nome: 'Materia ' + (materie.length + 1) }
+    const nuova = { id: Date.now(), nome: 'Materia ' + materie.length }
     setMaterie([...materie, nuova])
   }
 
   return (
-    <section className="card">
-      <h2>Es 3 &amp; 4 · Le mie materie</h2>
-      <div className="btn-group" style={{ marginBottom: '1rem' }}>
-        <button type="button" onClick={aggiungi}>
-          Aggiungi materia di prova
-        </button>
-      </div>
-      {materie.length === 0 ? (
-        <p className="empty-msg">Nessuna materia in lista.</p>
-      ) : (
-        <ul className="item-list">
-          {materie.map((m) => (
-            <li key={m.id}>
-              <span className="titolo">{m.nome}</span>
-              <button type="button" className="elimina" onClick={() => elimina(m.id)}>
-                Elimina
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      <p id="info-materie" className="info-bar">
-        Materie rimaste: {materie.length}
-      </p>
-    </section>
+    <div>
+      <h1>Le mie materie</h1>
+      <button onClick={aggiungi}>Aggiungi materia di prova</button>
+      <ul>
+        {materie.map((m) => (
+          <li key={m.id}>
+            {m.nome}{' '}
+            <button onClick={() => elimina(m.id)}>Elimina</button>
+          </li>
+        ))}
+      </ul>
+      <p>Materie rimaste: {materie.length}</p>
+    </div>
   )
 }
 

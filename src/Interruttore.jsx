@@ -8,12 +8,12 @@ function Interruttore({ stanza }) {
   }
 
   return (
-    <div className="switch-card">
+    <div>
       <h3>{stanza}</h3>
-      <p style={{ color: isAccesa ? '#c64a4aff' : '#64748b', fontWeight: 700 }}>
+      <p style={{ color: isAccesa ? 'orange' : 'gray' }}>
         Stato: {isAccesa ? 'ON' : 'OFF'}
       </p>
-      <button type="button" onClick={cambiaStato}>
+      <button onClick={cambiaStato}>
         {isAccesa ? 'Spegni' : 'Accendi'}
       </button>
     </div>

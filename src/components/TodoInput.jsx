@@ -11,13 +11,12 @@ function TodoInput({ onAggiungi }) {
   }
 
   return (
-    <form className="todo-form" onSubmit={gestisciSubmit}>
+    <form onSubmit={gestisciSubmit}>
       <input
         type="text"
         value={testo}
         onChange={(e) => setTesto(e.target.value)}
         placeholder="Scrivi qui un task..."
-        autoComplete="off"
       />
       <button type="submit">Aggiungi</button>
     </form>
